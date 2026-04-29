@@ -1,0 +1,19 @@
+@baseUrl = http://localhost:3000
+
+# @name criarConstelacaoTemporaria
+POST {{baseUrl}}/constelacoes
+Content-Type: application/json
+
+{
+  "nome": "Lira",
+  "abreviacao": "Lyr",
+  "hemisferio": "Norte",
+  "area": 286.5,
+  "significado": "Representa a lira de Orfeu na mitologia grega.",
+  "visivelNoBrasil": false,
+  "melhorEpocaVisibilidade": "Inverno"
+}
+
+### Remover a constelação criada acima
+DELETE {{baseUrl}}/constelacoes/{{criarConstelacaoTemporaria.response.body.$.id}}
+Accept: application/json

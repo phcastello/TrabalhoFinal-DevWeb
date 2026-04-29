@@ -1,0 +1,41 @@
+@baseUrl = http://localhost:3000
+@constelacaoId = 1
+@estrelaId = 1
+
+### Buscar estrela por ID
+GET {{baseUrl}}/estrelas/{{estrelaId}}
+Accept: application/json
+
+### Atualizar estrela por ID
+PUT {{baseUrl}}/estrelas/{{estrelaId}}
+Content-Type: application/json
+
+{
+  "nome": "Betelgeuse",
+  "cor": "Vermelha",
+  "magnitudeAparente": 0.5,
+  "distanciaAnosLuz": 548,
+  "tipoEspectral": "M1-2",
+  "brilhoRelativo": 126000,
+  "constelacao_id": {{constelacaoId}}
+}
+
+
+###
+# @name criarEstrelaTemporaria
+POST {{baseUrl}}/estrelas
+Content-Type: application/json
+
+{
+  "nome": "Bellatrix",
+  "cor": "Azul-branca",
+  "magnitudeAparente": 1.64,
+  "distanciaAnosLuz": 243,
+  "tipoEspectral": "B2III",
+  "brilhoRelativo": 9211,
+  "constelacao_id": {{constelacaoId}}
+}
+
+### Remover a estrela criada acima
+DELETE {{baseUrl}}/estrelas/{{criarEstrelaTemporaria.response.body.$.id}}
+Accept: application/json

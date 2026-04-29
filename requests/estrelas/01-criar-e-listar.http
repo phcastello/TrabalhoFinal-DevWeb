@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:3000
+@constelacaoId = 1
+
+### Criar estrela - Betelgeuse
+POST {{baseUrl}}/estrelas
+Content-Type: application/json
+
+{
+  "nome": "Betelgeuse",
+  "cor": "Vermelha",
+  "magnitudeAparente": 0.42,
+  "distanciaAnosLuz": 548,
+  "tipoEspectral": "M1-2",
+  "brilhoRelativo": 126000,
+  "constelacao_id": {{constelacaoId}}
+}
+
+### Criar estrela - Rigel
+POST {{baseUrl}}/estrelas
+Content-Type: application/json
+
+{
+  "nome": "Rigel",
+  "cor": "Azul-branca",
+  "magnitudeAparente": 0.13,
+  "distanciaAnosLuz": 860,
+  "tipoEspectral": "B8Ia",
+  "brilhoRelativo": 120000,
+  "constelacao_id": {{constelacaoId}}
+}
+
+### Listar todas as estrelas
+GET {{baseUrl}}/estrelas
+Accept: application/json

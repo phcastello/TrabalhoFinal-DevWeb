@@ -1,0 +1,33 @@
+@baseUrl = http://localhost:3000
+
+### Criar constelação - Órion
+POST {{baseUrl}}/constelacoes
+Content-Type: application/json
+
+{
+  "nome": "Órion",
+  "abreviacao": "Ori",
+  "hemisferio": "Equatorial",
+  "area": 594.1,
+  "significado": "Representa o caçador Órion da mitologia grega.",
+  "visivelNoBrasil": true,
+  "melhorEpocaVisibilidade": "Verão"
+}
+
+### Criar constelação - Cruzeiro do Sul
+POST {{baseUrl}}/constelacoes
+Content-Type: application/json
+
+{
+  "nome": "Cruzeiro do Sul",
+  "abreviacao": "Cru",
+  "hemisferio": "Sul",
+  "area": 68.4,
+  "significado": "Constelação marcante do céu do hemisfério sul.",
+  "visivelNoBrasil": true,
+  "melhorEpocaVisibilidade": "Outono"
+}
+
+### Listar todas as constelações
+GET {{baseUrl}}/constelacoes
+Accept: application/json

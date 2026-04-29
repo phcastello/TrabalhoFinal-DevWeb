@@ -1,0 +1,5 @@
+@baseUrl = http://localhost:3000
+
+### Verificar se a API está no ar
+GET {{baseUrl}}/
+Accept: application/json

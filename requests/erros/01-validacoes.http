@@ -1,0 +1,37 @@
+@baseUrl = http://localhost:3000
+
+### Erro de validação ao criar constelação
+POST {{baseUrl}}/constelacoes
+Content-Type: application/json
+
+{
+  "nome": "",
+  "abreviacao": "",
+  "hemisferio": "",
+  "area": "abc",
+  "significado": "",
+  "visivelNoBrasil": "sim",
+  "melhorEpocaVisibilidade": ""
+}
+
+### Erro de validação ao criar estrela
+POST {{baseUrl}}/estrelas
+Content-Type: application/json
+
+{
+  "nome": "",
+  "cor": "",
+  "magnitudeAparente": "forte",
+  "distanciaAnosLuz": "longe",
+  "tipoEspectral": "",
+  "brilhoRelativo": "muito",
+  "constelacao_id": 0
+}
+
+### Erro em parâmetro de consulta
+GET {{baseUrl}}/estrelas?constelacao_id=abc
+Accept: application/json
+
+### Erro em parâmetro de rota
+GET {{baseUrl}}/constelacoes/0
+Accept: application/json

@@ -1,0 +1,20 @@
+@baseUrl = http://localhost:3000
+@constelacaoId = 1
+
+### Buscar constelação por ID
+GET {{baseUrl}}/constelacoes/{{constelacaoId}}
+Accept: application/json
+
+### Atualizar constelação por ID
+PUT {{baseUrl}}/constelacoes/{{constelacaoId}}
+Content-Type: application/json
+
+{
+  "nome": "Órion",
+  "abreviacao": "Ori",
+  "hemisferio": "Equatorial",
+  "area": 594.1,
+  "significado": "Representa o caçador Órion na mitologia grega.",
+  "visivelNoBrasil": true,
+  "melhorEpocaVisibilidade": "Verão"
+}
