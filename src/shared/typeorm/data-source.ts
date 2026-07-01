@@ -4,6 +4,7 @@ import dotenv from "dotenv";
 import { DataSource } from "typeorm";
 import { Constelacao } from "../../modules/products/typeorm/entities/Constelacao";
 import { Estrela } from "../../modules/products/typeorm/entities/Estrela";
+import { Usuario } from "../../modules/users/typeorm/entities/Usuario";
 
 dotenv.config();
 
@@ -16,6 +17,6 @@ export const AppDataSource = new DataSource({
   database: process.env.DB_NAME || "constelacoes_db",
   synchronize: false,
   logging: process.env.DB_LOGGING === "true",
-  entities: [Constelacao, Estrela],
+  entities: [Constelacao, Estrela, Usuario],
   migrations: [path.join(__dirname, "migrations", "*.{ts,js}")]
 });

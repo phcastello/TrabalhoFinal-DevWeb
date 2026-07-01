@@ -49,7 +49,7 @@ export const getConstelacaoById = async (req: Request, res: Response): Promise<R
     const id = parseId(req.params.id);
 
     if (!id) {
-      return res.status(400).json({ message: "O parâmetro 'id' deve ser um número inteiro positivo." });
+      return res.status(400).json({ message: "O parâmetro 'id' deve ser um UUID válido." });
     }
 
     const constelacao = await constelacaoRepository().findOneBy({ id });
@@ -70,7 +70,7 @@ export const updateConstelacao = async (req: Request, res: Response): Promise<Re
     const id = parseId(req.params.id);
 
     if (!id) {
-      return res.status(400).json({ message: "O parâmetro 'id' deve ser um número inteiro positivo." });
+      return res.status(400).json({ message: "O parâmetro 'id' deve ser um UUID válido." });
     }
 
     const validation = validateConstelacaoPayload(req.body as Record<string, unknown>);
@@ -104,7 +104,7 @@ export const deleteConstelacao = async (req: Request, res: Response): Promise<Re
     const id = parseId(req.params.id);
 
     if (!id) {
-      return res.status(400).json({ message: "O parâmetro 'id' deve ser um número inteiro positivo." });
+      return res.status(400).json({ message: "O parâmetro 'id' deve ser um UUID válido." });
     }
 
     const repositorio = constelacaoRepository();
@@ -134,7 +134,7 @@ export const listEstrelasByConstelacao = async (req: Request, res: Response): Pr
     const id = parseId(req.params.id);
 
     if (!id) {
-      return res.status(400).json({ message: "O parâmetro 'id' deve ser um número inteiro positivo." });
+      return res.status(400).json({ message: "O parâmetro 'id' deve ser um UUID válido." });
     }
 
     const constelacao = await constelacaoRepository().findOneBy({ id });

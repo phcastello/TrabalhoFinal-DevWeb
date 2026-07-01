@@ -20,7 +20,7 @@ type EstrelaPayload = {
   distanciaAnosLuz: number;
   tipoEspectral: string;
   brilhoRelativo: number;
-  constelacao_id: number;
+  constelacao_id: string;
 };
 
 const isNonEmptyString = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
@@ -37,28 +37,11 @@ const isValidNumber = (value: unknown): boolean => {
   return false;
 };
 
-const isPositiveInteger = (value: unknown): boolean => {
-  if (typeof value === "number") {
-    return Number.isInteger(value) && value > 0;
-  }
+const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-  if (typeof value === "string" && value.trim() !== "") {
-    const parsedValue = Number(value);
-    return Number.isInteger(parsedValue) && parsedValue > 0;
-  }
+const isUuid = (value: unknown): value is string => typeof value === "string" && uuidRegex.test(value.trim());
 
-  return false;
-};
-
-export const parseId = (value: string): number | null => {
-  const parsedValue = Number(value);
-
-  if (!Number.isInteger(parsedValue) || parsedValue <= 0) {
-    return null;
-  }
-
-  return parsedValue;
-};
+export const parseId = (value: string): string | null => (isUuid(value) ? value.trim() : null);
 
 export const validateConstelacaoPayload = (body: Record<string, unknown>): ValidationResult<ConstelacaoPayload> => {
   const errors: string[] = [];
@@ -144,8 +127,8 @@ export const validateEstrelaPayload = (body: Record<string, unknown>): Validatio
     errors.push("O campo 'brilhoRelativo' deve ser numérico.");
   }
 
-  if (!isPositiveInteger(body.constelacao_id)) {
-    errors.push("O campo 'constelacao_id' deve ser um número inteiro positivo.");
+  if (!isUuid(body.constelacao_id)) {
+    errors.push("O campo 'constelacao_id' deve ser um UUID válido.");
   }
 
   if (errors.length > 0) {
@@ -158,7 +141,7 @@ export const validateEstrelaPayload = (body: Record<string, unknown>): Validatio
   const distanciaAnosLuz = body.distanciaAnosLuz as number | string;
   const tipoEspectral = body.tipoEspectral as string;
   const brilhoRelativo = body.brilhoRelativo as number | string;
-  const constelacaoId = body.constelacao_id as number | string;
+  const constelacaoId = body.constelacao_id as string;
 
   return {
     errors,
@@ -169,7 +152,7 @@ export const validateEstrelaPayload = (body: Record<string, unknown>): Validatio
       distanciaAnosLuz: Number(distanciaAnosLuz),
       tipoEspectral: tipoEspectral.trim(),
       brilhoRelativo: Number(brilhoRelativo),
-      constelacao_id: Number(constelacaoId)
+      constelacao_id: constelacaoId.trim()
     }
   };
 };

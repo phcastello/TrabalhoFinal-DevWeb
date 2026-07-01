@@ -6,13 +6,14 @@ import {
   listEstrelas,
   updateEstrela
 } from "../controllers/estrelaController";
+import { ensureAuthenticated } from "../../../shared/http/middlewares/ensureAuthenticated";
 
 const estrelaRoutes = Router();
 
-estrelaRoutes.post("/", createEstrela);
+estrelaRoutes.post("/", ensureAuthenticated, createEstrela);
 estrelaRoutes.get("/", listEstrelas);
 estrelaRoutes.get("/:id", getEstrelaById);
-estrelaRoutes.put("/:id", updateEstrela);
-estrelaRoutes.delete("/:id", deleteEstrela);
+estrelaRoutes.put("/:id", ensureAuthenticated, updateEstrela);
+estrelaRoutes.delete("/:id", ensureAuthenticated, deleteEstrela);
 
 export default estrelaRoutes;

@@ -1,5 +1,6 @@
 @baseUrl = http://localhost:3000
-@constelacaoId = 1
+@constelacaoId = informe_o_uuid_da_constelacao
+@token = informe_o_token_aqui
 
 ### Buscar constelação por ID
 GET {{baseUrl}}/constelacoes/{{constelacaoId}}
@@ -8,6 +9,7 @@ Accept: application/json
 ### Atualizar constelação por ID
 PUT {{baseUrl}}/constelacoes/{{constelacaoId}}
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "nome": "Órion",

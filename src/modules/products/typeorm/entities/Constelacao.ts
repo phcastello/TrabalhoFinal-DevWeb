@@ -3,8 +3,8 @@ import { Estrela } from "./Estrela";
 
 @Entity("constelacoes")
 export class Constelacao {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryGeneratedColumn("uuid")
+  id!: string;
 
   @Column({ type: "varchar", length: 100 })
   nome!: string;

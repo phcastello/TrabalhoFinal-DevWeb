@@ -43,7 +43,7 @@ export const listEstrelas = async (req: Request, res: Response): Promise<Respons
 
       if (!constelacaoId) {
         return res.status(400).json({
-          message: "O parâmetro 'constelacao_id' deve ser um número inteiro positivo."
+          message: "O parâmetro 'constelacao_id' deve ser um UUID válido."
         });
       }
 
@@ -71,7 +71,7 @@ export const getEstrelaById = async (req: Request, res: Response): Promise<Respo
     const id = parseId(req.params.id);
 
     if (!id) {
-      return res.status(400).json({ message: "O parâmetro 'id' deve ser um número inteiro positivo." });
+      return res.status(400).json({ message: "O parâmetro 'id' deve ser um UUID válido." });
     }
 
     const estrela = await estrelaRepository().findOneBy({ id });
@@ -92,7 +92,7 @@ export const updateEstrela = async (req: Request, res: Response): Promise<Respon
     const id = parseId(req.params.id);
 
     if (!id) {
-      return res.status(400).json({ message: "O parâmetro 'id' deve ser um número inteiro positivo." });
+      return res.status(400).json({ message: "O parâmetro 'id' deve ser um UUID válido." });
     }
 
     const validation = validateEstrelaPayload(req.body as Record<string, unknown>);
@@ -132,7 +132,7 @@ export const deleteEstrela = async (req: Request, res: Response): Promise<Respon
     const id = parseId(req.params.id);
 
     if (!id) {
-      return res.status(400).json({ message: "O parâmetro 'id' deve ser um número inteiro positivo." });
+      return res.status(400).json({ message: "O parâmetro 'id' deve ser um UUID válido." });
     }
 
     const repositorio = estrelaRepository();

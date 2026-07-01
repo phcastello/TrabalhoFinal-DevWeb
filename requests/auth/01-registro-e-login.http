@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:3000
+
+### Registrar usuário
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Aluno Teste",
+  "email": "aluno@example.com",
+  "senha": "123456"
+}
+
+### Iniciar sessão
+POST {{baseUrl}}/sessions
+Content-Type: application/json
+
+{
+  "email": "aluno@example.com",
+  "senha": "123456"
+}
+
+### Exemplo de rota protegida sem token
+POST {{baseUrl}}/constelacoes
+Content-Type: application/json
+
+{
+  "nome": "Teste",
+  "abreviacao": "Tes",
+  "hemisferio": "Sul",
+  "area": 100,
+  "significado": "Exemplo de validação de rota protegida.",
+  "visivelNoBrasil": true,
+  "melhorEpocaVisibilidade": "Ano todo"
+}

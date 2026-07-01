@@ -25,7 +25,7 @@ Content-Type: application/json
   "distanciaAnosLuz": "longe",
   "tipoEspectral": "",
   "brilhoRelativo": "muito",
-  "constelacao_id": 0
+  "constelacao_id": "uuid-invalido"
 }
 
 ### Erro em parâmetro de consulta

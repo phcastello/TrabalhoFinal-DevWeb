@@ -12,6 +12,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-postgres}
       DB_NAME: ${DB_NAME:-constelacoes_db}
       DB_LOGGING: ${DB_LOGGING:-false}
+      JWT_SECRET: ${JWT_SECRET:-altere_este_segredo_em_desenvolvimento}
     depends_on:
       db:
         condition: service_healthy

@@ -1,0 +1,505 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-07-01T00:00:00.000Z",
+  "__export_source": "codex",
+  "resources": [
+    {
+      "_id": "wrk_constelacoes_estrelas",
+      "_type": "workspace",
+      "parentId": null,
+      "modified": 0,
+      "created": 0,
+      "name": "API Constelações e Estrelas",
+      "description": "Fluxo completo para testar autenticação, constelações e estrelas.",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base_constelacoes_estrelas",
+      "_type": "environment",
+      "parentId": "wrk_constelacoes_estrelas",
+      "modified": 0,
+      "created": 0,
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3000",
+        "token": "cole_o_token_do_login_aqui",
+        "constelacao_id": "cole_o_uuid_da_constelacao_aqui",
+        "estrela_id": "cole_o_uuid_da_estrela_aqui"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url",
+          "token",
+          "constelacao_id",
+          "estrela_id"
+        ]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": 0
+    },
+    {
+      "_id": "fld_01_fluxo_inicial",
+      "_type": "request_group",
+      "parentId": "wrk_constelacoes_estrelas",
+      "modified": 0,
+      "created": 0,
+      "name": "01 - Fluxo inicial",
+      "description": "Comece por aqui: verificar API, registrar usuário e fazer login.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 100
+    },
+    {
+      "_id": "fld_02_constelacoes",
+      "_type": "request_group",
+      "parentId": "wrk_constelacoes_estrelas",
+      "modified": 0,
+      "created": 0,
+      "name": "02 - Constelações",
+      "description": "Crie uma constelação e copie o id retornado para a variável constelacao_id.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 200
+    },
+    {
+      "_id": "fld_03_estrelas",
+      "_type": "request_group",
+      "parentId": "wrk_constelacoes_estrelas",
+      "modified": 0,
+      "created": 0,
+      "name": "03 - Estrelas",
+      "description": "Use constelacao_id para criar estrelas e copie o id retornado para estrela_id.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 300
+    },
+    {
+      "_id": "fld_04_consultas",
+      "_type": "request_group",
+      "parentId": "wrk_constelacoes_estrelas",
+      "modified": 0,
+      "created": 0,
+      "name": "04 - Consultas e erros",
+      "description": "Consultas da relação 1:N e exemplos de validações.",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 400
+    },
+    {
+      "_id": "req_01_health",
+      "_type": "request",
+      "parentId": "fld_01_fluxo_inicial",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/",
+      "name": "01 - Verificar API",
+      "description": "",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 100
+    },
+    {
+      "_id": "req_02_registrar_usuario",
+      "_type": "request",
+      "parentId": "fld_01_fluxo_inicial",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/usuarios",
+      "name": "02 - Registrar usuário",
+      "description": "",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Aluno Teste\",\n  \"email\": \"aluno@example.com\",\n  \"senha\": \"123456\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 200
+    },
+    {
+      "_id": "req_03_login",
+      "_type": "request",
+      "parentId": "fld_01_fluxo_inicial",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/sessions",
+      "name": "03 - Login e gerar token",
+      "description": "Depois de executar, copie o campo token da resposta para a variável token do ambiente.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"aluno@example.com\",\n  \"senha\": \"123456\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 300
+    },
+    {
+      "_id": "req_04_rota_protegida_sem_token",
+      "_type": "request",
+      "parentId": "fld_01_fluxo_inicial",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/constelacoes",
+      "name": "04 - Testar rota protegida sem token",
+      "description": "Deve retornar 401.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Teste\",\n  \"abreviacao\": \"Tes\",\n  \"hemisferio\": \"Sul\",\n  \"area\": 100,\n  \"significado\": \"Exemplo de validação de rota protegida.\",\n  \"visivelNoBrasil\": true,\n  \"melhorEpocaVisibilidade\": \"Ano todo\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 400
+    },
+    {
+      "_id": "req_05_criar_constelacao",
+      "_type": "request",
+      "parentId": "fld_02_constelacoes",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/constelacoes",
+      "name": "05 - Criar constelação",
+      "description": "Depois de executar, copie o id da resposta para a variável constelacao_id.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Órion\",\n  \"abreviacao\": \"Ori\",\n  \"hemisferio\": \"Equatorial\",\n  \"area\": 594.1,\n  \"significado\": \"Representa o caçador Órion da mitologia grega.\",\n  \"visivelNoBrasil\": true,\n  \"melhorEpocaVisibilidade\": \"Verão\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 500
+    },
+    {
+      "_id": "req_06_listar_constelacoes",
+      "_type": "request",
+      "parentId": "fld_02_constelacoes",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/constelacoes",
+      "name": "06 - Listar constelações",
+      "description": "",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 600
+    },
+    {
+      "_id": "req_07_buscar_constelacao",
+      "_type": "request",
+      "parentId": "fld_02_constelacoes",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/constelacoes/{{ _.constelacao_id }}",
+      "name": "07 - Buscar constelação por UUID",
+      "description": "",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 700
+    },
+    {
+      "_id": "req_08_atualizar_constelacao",
+      "_type": "request",
+      "parentId": "fld_02_constelacoes",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/constelacoes/{{ _.constelacao_id }}",
+      "name": "08 - Atualizar constelação",
+      "description": "",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Órion\",\n  \"abreviacao\": \"Ori\",\n  \"hemisferio\": \"Equatorial\",\n  \"area\": 594.1,\n  \"significado\": \"Representa o caçador Órion na mitologia grega.\",\n  \"visivelNoBrasil\": true,\n  \"melhorEpocaVisibilidade\": \"Verão\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 800
+    },
+    {
+      "_id": "req_09_criar_estrela",
+      "_type": "request",
+      "parentId": "fld_03_estrelas",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/estrelas",
+      "name": "09 - Criar estrela",
+      "description": "Depois de executar, copie o id da resposta para a variável estrela_id.",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Betelgeuse\",\n  \"cor\": \"Vermelha\",\n  \"magnitudeAparente\": 0.42,\n  \"distanciaAnosLuz\": 548,\n  \"tipoEspectral\": \"M1-2\",\n  \"brilhoRelativo\": 126000,\n  \"constelacao_id\": \"{{ _.constelacao_id }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 900
+    },
+    {
+      "_id": "req_10_listar_estrelas",
+      "_type": "request",
+      "parentId": "fld_03_estrelas",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/estrelas",
+      "name": "10 - Listar estrelas",
+      "description": "",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1000
+    },
+    {
+      "_id": "req_11_buscar_estrela",
+      "_type": "request",
+      "parentId": "fld_03_estrelas",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/estrelas/{{ _.estrela_id }}",
+      "name": "11 - Buscar estrela por UUID",
+      "description": "",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1100
+    },
+    {
+      "_id": "req_12_atualizar_estrela",
+      "_type": "request",
+      "parentId": "fld_03_estrelas",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/estrelas/{{ _.estrela_id }}",
+      "name": "12 - Atualizar estrela",
+      "description": "",
+      "method": "PUT",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Betelgeuse\",\n  \"cor\": \"Vermelha\",\n  \"magnitudeAparente\": 0.5,\n  \"distanciaAnosLuz\": 548,\n  \"tipoEspectral\": \"M1-2\",\n  \"brilhoRelativo\": 126000,\n  \"constelacao_id\": \"{{ _.constelacao_id }}\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1200
+    },
+    {
+      "_id": "req_13_estrelas_da_constelacao",
+      "_type": "request",
+      "parentId": "fld_04_consultas",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/constelacoes/{{ _.constelacao_id }}/estrelas",
+      "name": "13 - Listar estrelas da constelação",
+      "description": "",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1300
+    },
+    {
+      "_id": "req_14_filtrar_estrelas",
+      "_type": "request",
+      "parentId": "fld_04_consultas",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/estrelas",
+      "name": "14 - Filtrar estrelas por constelação",
+      "description": "",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "constelacao_id",
+          "value": "{{ _.constelacao_id }}",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1400
+    },
+    {
+      "_id": "req_15_erro_uuid_invalido",
+      "_type": "request",
+      "parentId": "fld_04_consultas",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/estrelas",
+      "name": "15 - Erro com constelacao_id inválido",
+      "description": "Deve retornar 400.",
+      "method": "GET",
+      "body": {},
+      "parameters": [
+        {
+          "name": "constelacao_id",
+          "value": "uuid-invalido",
+          "disabled": false
+        }
+      ],
+      "headers": [
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1500
+    },
+    {
+      "_id": "req_16_remover_estrela",
+      "_type": "request",
+      "parentId": "fld_03_estrelas",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/estrelas/{{ _.estrela_id }}",
+      "name": "16 - Remover estrela",
+      "description": "Execute antes de remover a constelação.",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1600
+    },
+    {
+      "_id": "req_17_remover_constelacao",
+      "_type": "request",
+      "parentId": "fld_02_constelacoes",
+      "modified": 0,
+      "created": 0,
+      "url": "{{ _.base_url }}/constelacoes/{{ _.constelacao_id }}",
+      "name": "17 - Remover constelação",
+      "description": "Se ainda houver estrelas vinculadas, deve retornar 409.",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        },
+        {
+          "name": "Accept",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": 1700
+    }
+  ]
+}

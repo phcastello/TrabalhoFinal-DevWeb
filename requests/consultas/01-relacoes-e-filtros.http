@@ -1,5 +1,5 @@
 @baseUrl = http://localhost:3000
-@constelacaoId = 1
+@constelacaoId = informe_o_uuid_da_constelacao
 
 ### Listar estrelas de uma constelação específica
 GET {{baseUrl}}/constelacoes/{{constelacaoId}}/estrelas

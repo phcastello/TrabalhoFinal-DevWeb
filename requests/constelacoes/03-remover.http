@@ -1,8 +1,10 @@
 @baseUrl = http://localhost:3000
+@token = informe_o_token_aqui
 
 # @name criarConstelacaoTemporaria
 POST {{baseUrl}}/constelacoes
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "nome": "Lira",
@@ -17,3 +19,4 @@ Content-Type: application/json
 ### Remover a constelação criada acima
 DELETE {{baseUrl}}/constelacoes/{{criarConstelacaoTemporaria.response.body.$.id}}
 Accept: application/json
+Authorization: Bearer {{token}}

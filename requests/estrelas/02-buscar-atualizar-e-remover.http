@@ -1,6 +1,7 @@
 @baseUrl = http://localhost:3000
-@constelacaoId = 1
-@estrelaId = 1
+@constelacaoId = informe_o_uuid_da_constelacao
+@estrelaId = informe_o_uuid_da_estrela
+@token = informe_o_token_aqui
 
 ### Buscar estrela por ID
 GET {{baseUrl}}/estrelas/{{estrelaId}}
@@ -9,6 +10,7 @@ Accept: application/json
 ### Atualizar estrela por ID
 PUT {{baseUrl}}/estrelas/{{estrelaId}}
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "nome": "Betelgeuse",
@@ -25,6 +27,7 @@ Content-Type: application/json
 # @name criarEstrelaTemporaria
 POST {{baseUrl}}/estrelas
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "nome": "Bellatrix",
@@ -39,3 +42,4 @@ Content-Type: application/json
 ### Remover a estrela criada acima
 DELETE {{baseUrl}}/estrelas/{{criarEstrelaTemporaria.response.body.$.id}}
 Accept: application/json
+Authorization: Bearer {{token}}

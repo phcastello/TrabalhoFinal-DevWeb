@@ -11,8 +11,8 @@ import { Constelacao } from "./Constelacao";
 
 @Entity("estrelas")
 export class Estrela {
-  @PrimaryGeneratedColumn()
-  id!: number;
+  @PrimaryGeneratedColumn("uuid")
+  id!: string;
 
   @Column({ type: "varchar", length: 100 })
   nome!: string;
@@ -38,8 +38,8 @@ export class Estrela {
   @UpdateDateColumn({ name: "updated_at", type: "timestamp with time zone" })
   updated_at!: Date;
 
-  @Column({ name: "constelacao_id", type: "integer" })
-  constelacao_id!: number;
+  @Column({ name: "constelacao_id", type: "uuid" })
+  constelacao_id!: string;
 
   @ManyToOne(() => Constelacao, (constelacao) => constelacao.estrelas, {
     onDelete: "RESTRICT"
