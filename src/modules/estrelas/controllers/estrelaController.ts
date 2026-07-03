@@ -1,7 +1,8 @@
 import { Request, Response } from "express";
 import { AppDataSource } from "../../../shared/typeorm/data-source";
-import { parseId, validateEstrelaPayload } from "../services/validation";
-import { Constelacao } from "../typeorm/entities/Constelacao";
+import { parseId } from "../../../shared/utils/validation";
+import { Constelacao } from "../../constelacoes/typeorm/entities/Constelacao";
+import { validateEstrelaPayload } from "../services/validation";
 import { Estrela } from "../typeorm/entities/Estrela";
 
 const estrelaRepository = () => AppDataSource.getRepository(Estrela);

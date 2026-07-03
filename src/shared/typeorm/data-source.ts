@@ -2,8 +2,8 @@ import "reflect-metadata";
 import path from "path";
 import dotenv from "dotenv";
 import { DataSource } from "typeorm";
-import { Constelacao } from "../../modules/products/typeorm/entities/Constelacao";
-import { Estrela } from "../../modules/products/typeorm/entities/Estrela";
+import { Constelacao } from "../../modules/constelacoes/typeorm/entities/Constelacao";
+import { Estrela } from "../../modules/estrelas/typeorm/entities/Estrela";
 import { Usuario } from "../../modules/users/typeorm/entities/Usuario";
 
 dotenv.config();

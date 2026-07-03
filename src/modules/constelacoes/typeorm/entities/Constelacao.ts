@@ -1,5 +1,5 @@
 import { Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
-import { Estrela } from "./Estrela";
+import { Estrela } from "../../../estrelas/typeorm/entities/Estrela";
 
 @Entity("constelacoes")
 export class Constelacao {

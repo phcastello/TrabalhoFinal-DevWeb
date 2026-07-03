@@ -7,7 +7,7 @@ import {
   PrimaryGeneratedColumn,
   UpdateDateColumn
 } from "typeorm";
-import { Constelacao } from "./Constelacao";
+import { Constelacao } from "../../../constelacoes/typeorm/entities/Constelacao";
 
 @Entity("estrelas")
 export class Estrela {

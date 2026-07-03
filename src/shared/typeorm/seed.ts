@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 import { AppDataSource } from "./data-source";
-import { Constelacao } from "../../modules/products/typeorm/entities/Constelacao";
-import { Estrela } from "../../modules/products/typeorm/entities/Estrela";
+import { Constelacao } from "../../modules/constelacoes/typeorm/entities/Constelacao";
+import { Estrela } from "../../modules/estrelas/typeorm/entities/Estrela";
 
 dotenv.config();
 

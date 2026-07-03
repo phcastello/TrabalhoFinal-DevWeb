@@ -1,9 +1,10 @@
 import { Request, Response } from "express";
 import { QueryFailedError } from "typeorm";
 import { AppDataSource } from "../../../shared/typeorm/data-source";
-import { parseId, validateConstelacaoPayload } from "../services/validation";
+import { parseId } from "../../../shared/utils/validation";
+import { Estrela } from "../../estrelas/typeorm/entities/Estrela";
+import { validateConstelacaoPayload } from "../services/validation";
 import { Constelacao } from "../typeorm/entities/Constelacao";
-import { Estrela } from "../typeorm/entities/Estrela";
 
 const constelacaoRepository = () => AppDataSource.getRepository(Constelacao);
 const estrelaRepository = () => AppDataSource.getRepository(Estrela);
